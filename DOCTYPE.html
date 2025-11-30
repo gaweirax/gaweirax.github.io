@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>2026 東京可愛之旅</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Zen Maru Gothic (Rounded) -->
+    <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'cute-bg': '#FFF5F7',      // Very light pink background
+                        'cute-card': '#FFFFFF',
+                        'cute-text': '#5D4037',    // Warm Brown Text
+                        'cute-pink': '#FF9AA2',    // Primary Pink
+                        'cute-peach': '#FFDAC1',   // Peach/Orange
+                        'cute-mint': '#B5EAD7',    // Mint Green
+                        'cute-yellow': '#FFFFD1',  // Pastel Yellow
+                        'cute-purple': '#E2F0CB',  // Lavender/Greenish
+                        'alert-red': '#FF6F61',
+                    },
+                    fontFamily: {
+                        sans: ['"Zen Maru Gothic"', 'sans-serif'],
+                    },
+                    borderRadius: {
+                        'card': '20px',
+                        'btn': '25px',
+                    },
+                    boxShadow: {
+                        'cute': '0 4px 15px rgba(255, 154, 162, 0.2)',
+                        'cute-hover': '0 6px 20px rgba(255, 154, 162, 0.4)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FFF5F7;
+            background-image: radial-gradient(#FFDAC1 1px, transparent 1px);
+            background-size: 20px 20px;
+            color: #5D4037;
+            -webkit-tap-highlight-color: transparent;
+            padding-bottom: 90px;
+            scroll-behavior: smooth;
+        }
+        /* Hide scrollbar */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .tab-content {
+            display: none;
+            animation: bounceIn 0.4s ease-in-out;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        @keyframes bounceIn {
+            0% { opacity: 0; transform: scale(0.95); }
+            60% { opacity: 1; transform: scale(1.02); }
+            100% { transform: scale(1); }
+        }
+        .card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 4px 15px rgba(93, 64, 55, 0.05);
+            margin-bottom: 16px;
+            overflow: hidden;
+            border: 2px solid #FFF0F0;
+        }
+        .nav-item.active {
+            color: #FF9AA2;
+            transform: translateY(-5px);
+        }
+        .nav-item.active i {
+            filter: drop-shadow(0 2px 4px rgba(255, 154, 162, 0.4));
+        }
+        .timeline-line {
+            position: absolute;
+            left: 20px;
+            top: 10px;
+            bottom: 10px;
+            width: 4px;
+            background-color: #FFDAC1; /* Peach line */
+            border-radius: 2px;
+            z-index: 0;
+            background-image: repeating-linear-gradient(to bottom, #FFDAC1 0, #FFDAC1 10px, transparent 10px, transparent 15px);
+        }
+        .sticker {
+            position: absolute;
+            opacity: 0.1;
+            z-index: 0;
+            pointer-events: none;
+        }
+        /* Cute Button Animation */
+        button:active {
+            transform: scale(0.95);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Decorative Stickers -->
+    <i class="fa-solid fa-cat sticker text-6xl top-20 right-[-10px] rotate-12 text-cute-pink"></i>
+    <i class="fa-solid fa-cloud sticker text-6xl top-40 left-[-10px] -rotate-12 text-cute-mint"></i>
+
+    <!-- Top Header -->
+    <header class="fixed top-0 w-full bg-white/90 backdrop-blur-md z-40 border-b-4 border-cute-pink px-5 py-3 flex justify-between items-center shadow-sm rounded-b-[25px]">
+        <div>
+            <h1 class="text-xl font-bold text-cute-pink tracking-wider"><i class="fa-solid fa-heart mr-1 animate-pulse"></i> TOKYO 2026</h1>
+            <span class="text-xs text-cute-text font-bold bg-cute-yellow px-2 py-0.5 rounded-full">01.06 - 01.09</span>
+        </div>
+        <div class="text-xs font-bold bg-cute-mint text-cute-text px-3 py-2 rounded-xl shadow-sm border border-white">
+            <i class="fa-solid fa-house-chimney mr-1"></i>H18 入谷
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="pt-24 px-4 max-w-2xl mx-auto relative z-10">
+
+        <!-- SECTION: PLAN -->
+        <section id="plan" class="tab-content active">
+            
+            <!-- Flights -->
+            <div class="card p-4 relative overflow-hidden bg-gradient-to-r from-white to-cute-bg">
+                <div class="absolute -right-4 -top-4 w-16 h-16 bg-cute-pink rounded-full opacity-20"></div>
+                <h3 class="text-sm font-bold text-cute-pink mb-3 tracking-wide"><i class="fa-solid fa-plane-up mr-2"></i>航班資訊</h3>
+                
+                <!-- Outbound -->
+                <div class="flex justify-between items-center mb-3 bg-white p-3 rounded-xl border border-cute-peach shadow-sm">
+                    <div class="text-center">
+                        <div class="text-xl font-bold text-cute-text">KHH</div>
+                        <div class="text-[10px] text-gray-400">14:00</div>
+                    </div>
+                    <div class="flex-1 px-2 text-center">
+                        <div class="text-[10px] text-cute-pink font-bold">1/6 (二)</div>
+                        <i class="fa-solid fa-plane text-cute-peach mx-2"></i>
+                        <div class="text-[10px] text-gray-400">去程</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-xl font-bold text-cute-text">NRT</div>
+                        <div class="text-[10px] text-gray-400">18:30</div>
+                    </div>
+                </div>
+
+                <!-- Inbound -->
+                <div class="flex justify-between items-center bg-white p-3 rounded-xl border border-cute-mint shadow-sm">
+                    <div class="text-center">
+                        <div class="text-xl font-bold text-cute-text">NRT</div>
+                        <div class="text-[10px] text-gray-400">09:25</div>
+                    </div>
+                    <div class="flex-1 px-2 text-center">
+                        <div class="text-[10px] text-cute-pink font-bold">1/9 (五)</div>
+                        <i class="fa-solid fa-plane text-cute-mint mx-2 transform rotate-180"></i>
+                        <div class="text-[10px] text-gray-400">回程</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-xl font-bold text-cute-text">KHH</div>
+                        <div class="text-[10px] text-gray-400">13:00</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hotel -->
+            <div class="card p-4 flex justify-between items-center bg-white border-2 border-cute-yellow">
+                <div>
+                    <h3 class="text-xs font-bold text-cute-pink mb-1"><i class="fa-solid fa-star mr-1 text-yellow-400"></i>住宿</h3>
+                    <div class="font-bold text-base text-cute-text">Sakura Cross Hotel</div>
+                    <div class="text-xs text-gray-400 mt-1">入谷 (H18) 步行3分鐘</div>
+                </div>
+                <div class="flex space-x-2">
+                    <button onclick="goToGuide('guide-hotel')" class="bg-gray-100 w-10 h-10 rounded-full flex items-center justify-center text-gray-500 hover:bg-gray-200 transition"><i class="fa-solid fa-book-open"></i></button>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Sakura+Cross+Hotel+Ueno-Iriya+Annex" target="_blank" class="bg-cute-yellow w-10 h-10 rounded-full flex items-center justify-center text-cute-text shadow-cute hover:scale-110 transition">
+                        <i class="fa-solid fa-location-dot"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Days Tabs -->
+            <div class="flex space-x-3 overflow-x-auto no-scrollbar mb-6 sticky top-[80px] z-30 py-2 pl-1">
+                <button onclick="switchDay('day1')" class="day-btn active flex-shrink-0 px-4 py-2 rounded-full text-sm font-bold bg-cute-pink text-white shadow-cute transition transform hover:-translate-y-1" data-target="day1">Day 1<br><span class="text-[10px] opacity-90">入境</span></button>
+                <button onclick="switchDay('day2')" class="day-btn flex-shrink-0 px-4 py-2 rounded-full text-sm font-bold bg-white text-gray-400 border border-cute-peach shadow-sm transition transform hover:-translate-y-1" data-target="day2">Day 2<br><span class="text-[10px] opacity-80">皇居1</span></button>
+                <button onclick="switchDay('day3')" class="day-btn flex-shrink-0 px-4 py-2 rounded-full text-sm font-bold bg-white text-gray-400 border border-cute-peach shadow-sm transition transform hover:-translate-y-1" data-target="day3">Day 3<br><span class="text-[10px] opacity-80">皇居2</span></button>
+                <button onclick="switchDay('day4')" class="day-btn flex-shrink-0 px-4 py-2 rounded-full text-sm font-bold bg-white text-gray-400 border border-cute-peach shadow-sm transition transform hover:-translate-y-1" data-target="day4">Day 4<br><span class="text-[10px] opacity-80">回家</span></button>
+            </div>
+
+            <!-- Itinerary Content -->
+            <div class="relative pb-10">
+                <div class="timeline-line"></div>
+
+                <!-- Day 1 -->
+                <div id="day1" class="day-content">
+                    <div class="relative pl-12 mb-6 group">
+                        <div class="absolute left-[12px] top-3 w-4 h-4 bg-cute-pink rounded-full border-4 border-white shadow-md z-10 group-hover:scale-125 transition"></div>
+                        <div class="text-xs font-bold text-cute-pink mb-1 bg-white inline-block px-2 rounded-full shadow-sm">18:30 抵達</div>
+                        <div class="card p-4 hover:shadow-cute-hover transition bg-white">
+                            <h4 class="font-bold text-lg text-cute-text">抵達成田機場 ✈️</h4>
+                            <p class="text-sm text-gray-500 mt-1">領行李、辦入境。</p>
+                            <button onclick="goToGuide('guide-airport')" class="mt-2 text-xs bg-cute-bg text-cute-pink px-2 py-1 rounded-lg hover:bg-cute-pink hover:text-white transition"><i class="fa-solid fa-book-open mr-1"></i>深度導覽</button>
+                        </div>
+                    </div>
+
+                    <div class="relative pl-12 mb-6 group">
+                        <div class="absolute left-[12px] top-3 w-4 h-4 bg-cute-mint rounded-full border-4 border-white shadow-md z-10 group-hover:scale-125 transition"></div>
+                        <div class="text-xs font-bold text-cute-mint mb-1 bg-white inline-block px-2 rounded-full shadow-sm">19:30 - 20:15</div>
+                        <div class="card p-4 border-l-8 border-cute-mint bg-white">
+                            <h4 class="font-bold text-cute-text">搭乘 Skyliner 🚅</h4>
+                            <p class="text-sm text-gray-500 mt-1">前往京成上野站。</p>
+                            <div class="bg-red-50 text-alert-red text-xs p-3 mt-3 rounded-xl font-bold border border-red-100 flex items-center">
+                                <i class="fa-solid fa-triangle-exclamation mr-2 text-lg"></i>
+                                <span>記得換回程車票！</span>
+                            </div>
+                            <button onclick="goToGuide('guide-skyliner')" class="mt-3 text-xs bg-gray-50 text-gray-500 px-2 py-1 rounded-lg hover:bg-cute-mint hover:text-white transition"><i class="fa-solid fa-book-open mr-1"></i>深度導覽</button>
+                        </div>
+                    </div>
+
+                    <div class="relative pl-12 mb-6 group">
+                        <div class="absolute left-[12px] top-3 w-4 h-4 bg-cute-peach rounded-full border-4 border-white shadow-md z-10 group-hover:scale-125 transition"></div>
+                        <div class="text-xs font-bold text-cute-peach mb-1 bg-white inline-block px-2 rounded-full shadow-sm">Check-in</div>
+                        <div class="card p-4 bg-white">
+                            <h4 class="font-bold text-cute-text">前往飯店 🏨</h4>
+                            <div class="mt-2 space-y-2">
+                                <div class="flex items-start">
+                                    <span class="bg-gray-100 text-[10px] p-1 rounded mr-2 shrink-0">Step 1</span>
+                                    <span class="text-sm text-gray-600">京成上野「正面口」出站。</span>
+                                </div>
+                                <div class="flex items-start">
+                                    <span class="bg-gray-100 text-[10px] p-1 rounded mr-2 shrink-0">Step 2</span>
+                                    <span class="text-sm text-gray-600">搭日比谷線：上野 (H17) → 入谷 (H18)。</span>
+                                </div>
+                                <div class="flex items-start">
+                                    <span class="bg-cute-pink text-white text-[10px] p-1 rounded mr-2 shrink-0">Note</span>
+                                    <span class="text-sm text-cute-pink font-bold">入谷站：請走電梯出口！</span>
+                                </div>
+                            </div>
+                            <button onclick="goToGuide('guide-hotel')" class="mt-3 text-xs bg-cute-peach text-white px-2 py-1 rounded-lg hover:opacity-80 transition"><i class="fa-solid fa-book-open mr-1"></i>飯店介紹</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Day 2 -->
+                <div id="day2" class="day-content hidden">
+                    <div class="relative pl-12 mb-6">
+                        <div class="absolute left-[12px] top-3 w-4 h-4 bg-cute-pink rounded-full border-4 border-white shadow-md z-10"></div>
+                        <div class="text-xs font-bold text-cute-pink mb-1 bg-white inline-block px-2 rounded-full">08:30 出發</div>
+                        <div class="card p-4 bg-white">
+                            <h4 class="font-bold text-cute-text">前進皇居！🌸</h4>
+                            <p class="text-sm text-gray-500">入谷 (H18) → 日比谷 (H07) → 二重橋前 (C10)。</p>
+                            <button onclick="goToGuide('guide-palace')" class="mt-2 text-xs bg-cute-bg text-cute-pink px-2 py-1 rounded-lg hover:bg-cute-pink hover:text-white transition"><i class="fa-solid fa-book-open mr-1"></i>深度導覽</button>
+                        </div>
+                    </div>
+
+                    <div class="relative pl-12 mb-6">
+                        <div class="absolute left-[10px] top-3 w-5 h-5 bg-alert-red rounded-full border-4 border-white shadow-md z-10 animate-pulse"></div>
+                        <div class="text-xs font-bold text-white bg-alert-red mb-1 inline-block px-3 py-1 rounded-full shadow-md">09:30 重點任務 (Day 1)</div>
+                        <div class="card p-4 border-4 border-alert-red bg-red-50">
+                            <h4 class="font-bold text-alert-red text-lg"><i class="fa-solid fa-crown mr-2"></i>皇居桔梗門：買皮夾</h4>
+                            <ul class="text-sm text-gray-600 mt-2 space-y-2">
+                                <li class="flex items-center"><i class="fa-solid fa-circle-check text-green-400 mr-2"></i>帶預約單、護照</li>
+                                <li class="flex items-center"><i class="fa-solid fa-bag-shopping text-blue-400 mr-2"></i>限購：長夾 x5</li>
+                                <li class="flex items-center"><i class="fa-solid fa-toilet text-pink-400 mr-2"></i>進大禮堂先上廁所！</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="relative pl-12 mb-6">
+                        <div class="absolute left-[12px] top-3 w-4 h-4 bg-cute-mint rounded-full border-4 border-white shadow-md z-10"></div>
+                        <div class="text-xs font-bold text-cute-mint mb-1 bg-white inline-block px-2 rounded-full">13:00</div>
+                        <div class="card p-4 bg-white">
+                            <h4 class="font-bold text-cute-text">新宿御苑 🌳</h4>
+                            <p class="text-sm text-gray-500">新宿三丁目 (F13) E10出口 (電梯直達)。</p>
+                            <p class="text-xs text-alert-red mt-2 font-bold bg-white inline-block px-2 py-1 rounded border border-red-100">16:00 停止入園喔！</p>
+                            <div class="mt-2 flex space-x-2">
+                                <a href="https://www.google.com/maps/search/?api=1&query=Shinjuku+Gyoen" target="_blank" class="text-xs bg-cute-mint text-white px-3 py-1 rounded-full shadow-sm">地圖導航</a>
+                                <button onclick="goToGuide('guide-shinjuku')" class="text-xs bg-gray-100 text-gray-500 px-3 py-1 rounded-full hover:bg-gray-200 transition"><i class="fa-solid fa-book-open mr-1"></i>深度導覽</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="relative pl-12 mb-6">
+                        <div class="absolute left-[12px] top-3 w-4 h-4 bg-orange-300 rounded-full border-4 border-white shadow-md z-10"></div>
+                        <div class="text-xs font-bold text-orange-300 mb-1 bg-white inline-block px-2 rounded-full">17:00</div>
+                        <div class="card p-4 bg-gradient-to-br from-indigo-50 to-white">
+                            <h4 class="font-bold text-indigo-800">東京鐵塔夜景 🗼</h4>
+                            <p class="text-sm text-gray-500">神谷町 (H05) 下車。</p>
+                            <div class="bg-white p-2 mt-2 rounded-xl text-xs border border-indigo-100 shadow-sm">
+                                <span class="font-bold text-indigo-500">♿ 貼心提醒：</span>
+                                去程有「永井坂」上坡，推輪椅會累一點，回程下坡就很輕鬆囉！
+                            </div>
+                            <button onclick="goToGuide('guide-tower')" class="mt-2 text-xs bg-indigo-100 text-indigo-500 px-2 py-1 rounded-lg hover:bg-indigo-500 hover:text-white transition"><i class="fa-solid fa-book-open mr-1"></i>深度導覽</button>
+                        </div>
+                    </div>
+
+                    <!-- Day 2 Return Route -->
+                    <div class="relative pl-12 mb-6">
+                         <div class="absolute left-[12px] top-3 w-4 h-4 bg-cute-text rounded-full border-4 border-white shadow-md z-10"></div>
+                         <div class="text-xs font-bold text-cute-text mb-1 bg-white inline-block px-2 rounded-full">20:00</div>
+                         <div class="card p-4 bg-cute-yellow/30 border-cute-yellow">
+                             <h4 class="font-bold text-cute-text"><i class="fa-solid fa-house-user mr-2"></i>返回飯店</h4>
+                             <div class="mt-2 text-sm text-gray-700">
+                                 <div class="flex items-center mb-1">
+                                    <span class="w-16 font-bold text-gray-400">起點</span>
+                                    <span>神谷町 (H05) <i class="fa-solid fa-train mx-1 text-gray-400"></i> 日比谷線</span>
+                                 </div>
+                                 <div class="flex items-center">
+                                    <span class="w-16 font-bold text-gray-400">終點</span>
+                                    <span>入谷 (H18)</span>
+                                 </div>
+                                 <div class="mt-2 text-xs bg-white/50 p-2 rounded text-gray-500">
+                                     <i class="fa-solid fa-check text-green-500 mr-1"></i> 直達不用轉車！約 25 分鐘。
+                                 </div>
+                             </div>
+                             <button onclick="goToGuide('guide-hotel')" class="mt-2 text-xs text-cute-text underline opacity-50">查看飯店資訊</button>
+                         </div>
+                    </div>
+                </div>
+
+                <!-- Day 3 -->
+                <div id="day3" class="day-content hidden">
+                    
+                    <div class="relative pl-12 mb-6">
+                         <div class="absolute left-[12px] top-3 w-4 h-4 bg-cute-pink rounded-full border-4 border-white shadow-md z-10"></div>
+                         <div class="text-xs font-bold text-cute-pink mb-1 bg-white inline-block px-2 rounded-full">08:30</div>
+                         <div class="card p-4 bg-white">
+                             <h4 class="font-bold text-cute-text">再次出發皇居！☀️</h4>
+                             <p class="text-sm text-gray-500">入谷 (H18) → 日比谷 (H07) → 二重橋前 (C10)。</p>
+                             <button onclick="goToGuide('guide-palace')" class="mt-2 text-xs bg-cute-bg text-cute-pink px-2 py-1 rounded-lg hover:bg-cute-pink hover:text-white transition"><i class="fa-solid fa-book-open mr-1"></i>深度導覽</button>
+                         </div>
+                    </div>
+
+                    <div class="relative pl-12 mb-6">
+                        <div class="absolute left-[10px] top-3 w-5 h-5 bg-alert-red rounded-full border-4 border-white shadow-md z-10 animate-pulse"></div>
+                        <div class="text-xs font-bold text-white bg-alert-red mb-1 inline-block px-3 py-1 rounded-full shadow-md">09:30 重點任務 (Day 2)</div>
+                        <div class="card p-4 border-4 border-alert-red bg-red-50">
+                            <h4 class="font-bold text-alert-red text-lg"><i class="fa-solid fa-wallet mr-2"></i>皇居搶皮夾 Round 2</h4>
+                            <p class="text-sm text-gray-600 mt-2">如果您第一天沒買齊，這是最後機會！</p>
+                            <div class="mt-2 bg-white/50 p-2 rounded text-xs text-red-500 font-bold">
+                                目標：補齊所有款式！
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="relative pl-12 mb-6">
+                         <div class="absolute left-[12px] top-3 w-4 h-4 bg-gray-400 rounded-full border-4 border-white shadow-md z-10"></div>
+                         <div class="text-xs font-bold text-gray-400 mb-1 bg-white inline-block px-2 rounded-full">11:15</div>
+                         <div class="card p-4 bg-white">
+                             <h4 class="font-bold text-cute-text">移動至上野 🚇</h4>
+                             <p class="text-sm text-gray-500">二重橋前 (C10) → 上野 (H17)。</p>
+                         </div>
+                    </div>
+
+                    <div class="relative pl-12 mb-6">
+                        <div class="absolute left-[12px] top-3 w-4 h-4 bg-cute-mint rounded-full border-4 border-white shadow-md z-10"></div>
+                        <div class="text-xs font-bold text-cute-mint mb-1 bg-white inline-block px-2 rounded-full">12:00</div>
+                        <div class="card p-4 bg-white">
+                            <h4 class="font-bold text-cute-text">上野公園 & 動物園 🐼</h4>
+                            <p class="text-sm text-gray-500">請找「上野公園方面」改札口電梯。</p>
+                            <button onclick="goToGuide('guide-ueno')" class="mt-2 text-xs bg-cute-mint text-white px-2 py-1 rounded-lg hover:opacity-80 transition"><i class="fa-solid fa-book-open mr-1"></i>深度導覽</button>
+                        </div>
+                    </div>
+
+                    <div class="relative pl-12 mb-6">
+                        <div class="absolute left-[12px] top-3 w-4 h-4 bg-cute-peach rounded-full border-4 border-white shadow-md z-10"></div>
+                        <div class="text-xs font-bold text-cute-peach mb-1 bg-white inline-block px-2 rounded-full">15:15</div>
+                        <div class="card p-4 bg-white">
+                            <h4 class="font-bold text-cute-text">淺草寺 & 隅田公園 🏮</h4>
+                            <p class="text-sm text-gray-500">上野(G16) → 淺草(G19)。</p>
+                            <p class="text-sm text-gray-500 mt-1">電梯：1號出口（雷門旁）。</p>
+                            <button onclick="goToGuide('guide-asakusa')" class="mt-2 text-xs bg-cute-peach text-white px-2 py-1 rounded-lg hover:opacity-80 transition"><i class="fa-solid fa-book-open mr-1"></i>深度導覽</button>
+                        </div>
+                    </div>
+
+                    <!-- Day 3 Return Route -->
+                    <div class="relative pl-12 mb-6">
+                         <div class="absolute left-[12px] top-3 w-4 h-4 bg-cute-text rounded-full border-4 border-white shadow-md z-10"></div>
+                         <div class="text-xs font-bold text-cute-text mb-1 bg-white inline-block px-2 rounded-full">17:30</div>
+                         <div class="card p-4 bg-cute-yellow/30 border-cute-yellow">
+                             <h4 class="font-bold text-cute-text"><i class="fa-solid fa-house-user mr-2"></i>返回飯店</h4>
+                             <div class="mt-2 text-sm text-gray-700">
+                                 <div class="flex items-center mb-1">
+                                    <span class="w-16 font-bold text-gray-400">Step 1</span>
+                                    <span>淺草 (G19) <i class="fa-solid fa-arrow-right text-xs mx-1"></i> 上野 (G16)</span>
+                                 </div>
+                                 <div class="flex items-center mb-1">
+                                    <span class="w-16 font-bold text-gray-400">Step 2</span>
+                                    <span>上野 (H17) <i class="fa-solid fa-arrow-right text-xs mx-1"></i> 入谷 (H18)</span>
+                                 </div>
+                                 <div class="mt-2 text-xs bg-white/50 p-2 rounded text-gray-500">
+                                     <i class="fa-solid fa-utensils mr-1 text-orange-400"></i> 建議在上野站周邊 (Ueno 3153 / Atre) 吃晚餐再回去！
+                                 </div>
+                             </div>
+                             <button onclick="goToGuide('guide-hotel')" class="mt-2 text-xs text-cute-text underline opacity-50">查看飯店資訊</button>
+                         </div>
+                    </div>
+                </div>
+
+                <!-- Day 4 -->
+                <div id="day4" class="day-content hidden">
+                    <div class="relative pl-12 mb-6">
+                        <div class="absolute left-[12px] top-3 w-4 h-4 bg-gray-600 rounded-full border-4 border-white shadow-md z-10"></div>
+                        <div class="text-xs font-bold text-gray-600 mb-1 bg-white inline-block px-2 rounded-full">05:05 早起</div>
+                        <div class="card p-4 bg-white">
+                            <h4 class="font-bold text-cute-text">退房出發 😴</h4>
+                            <p class="text-sm text-gray-500">入谷 → 上野 → 慢慢走到京成上野。</p>
+                        </div>
+                    </div>
+                    <div class="relative pl-12 mb-6">
+                        <div class="absolute left-[12px] top-3 w-4 h-4 bg-blue-400 rounded-full border-4 border-white shadow-md z-10"></div>
+                        <div class="text-xs font-bold text-blue-400 mb-1 bg-white inline-block px-2 rounded-full">05:40</div>
+                        <div class="card p-4 border-l-8 border-blue-400 bg-blue-50">
+                            <h4 class="font-bold text-blue-600">Skyliner 最早班次 🚄</h4>
+                            <p class="text-sm text-gray-600">06:21 抵達成田 T2/T3。</p>
+                            <button onclick="goToGuide('guide-skyliner')" class="mt-2 text-xs bg-white text-blue-400 px-2 py-1 rounded-lg border border-blue-200 hover:bg-blue-400 hover:text-white transition"><i class="fa-solid fa-book-open mr-1"></i>Skyliner</button>
+                        </div>
+                    </div>
+                    <div class="relative pl-12 mb-6">
+                        <div class="absolute left-[12px] top-3 w-4 h-4 bg-cute-pink rounded-full border-4 border-white shadow-md z-10"></div>
+                        <div class="text-xs font-bold text-cute-pink mb-1 bg-white inline-block px-2 rounded-full">09:25</div>
+                        <div class="card p-4 bg-white text-center">
+                            <h4 class="font-bold text-cute-text text-lg">飛機起飛 Bye Bye 👋</h4>
+                            <p class="text-sm text-gray-500">在機場逛好逛滿3小時！</p>
+                            <button onclick="goToGuide('guide-airport')" class="mt-2 text-xs bg-cute-bg text-cute-pink px-2 py-1 rounded-lg hover:bg-cute-pink hover:text-white transition"><i class="fa-solid fa-book-open mr-1"></i>機場攻略</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECTION: GUIDE -->
+        <section id="guide" class="tab-content hidden pb-20">
+            <h2 class="text-2xl font-bold mb-6 text-cute-text text-center"><span class="bg-cute-yellow px-6 py-2 rounded-full shadow-sm">深度導覽全集</span></h2>
+            
+            <!-- GUIDE: Hotel -->
+            <div id="guide-hotel" class="card overflow-hidden group scroll-mt-24">
+                <div class="h-40 bg-gray-200 relative">
+                     <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-4">
+                         <h3 class="text-white font-bold text-xl drop-shadow-md">🏨 Sakura Cross Hotel</h3>
+                     </div>
+                </div>
+                <div class="p-5 bg-white">
+                    <div class="text-xs font-bold text-cute-pink mb-2">Ueno-Iriya Annex</div>
+                    <p class="text-sm leading-relaxed text-gray-600 text-justify mb-3">
+                        我們的基地！這間飯店以「寬敞」聞名，對於東京飯店來說非常難得。位於安靜的住宅區，但離車站很近。
+                    </p>
+                    <div class="bg-cute-bg border border-cute-pink p-3 rounded-xl text-xs text-cute-text">
+                        <i class="fa-solid fa-map-pin text-cute-pink mr-1"></i> <strong>地址：</strong> 東京都台東区入谷1丁目21−7<br>
+                        <i class="fa-solid fa-train text-cute-pink mr-1"></i> <strong>交通：</strong> 日比谷線「入谷站」步行 3 分鐘 (請走電梯出口)
+                    </div>
+                </div>
+            </div>
+
+            <!-- GUIDE: Airport -->
+            <div id="guide-airport" class="card overflow-hidden group mt-6 scroll-mt-24">
+                <div class="h-32 bg-blue-100 relative flex items-center justify-center">
+                     <i class="fa-solid fa-plane-departure text-6xl text-blue-200"></i>
+                     <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent flex items-end p-4">
+                         <h3 class="text-white font-bold text-xl drop-shadow-md">✈️ 成田機場 (NRT)</h3>
+                     </div>
+                </div>
+                <div class="p-5 bg-white">
+                    <p class="text-sm leading-relaxed text-gray-600 mb-3">
+                        日本最大的國際機場。這次我們利用第 3 航廈 (LCC 專用) 或 第 2 航廈。回程時機場有很多免稅店，建議預留時間購買「東京香蕉」、「白色戀人」等伴手禮。
+                    </p>
+                    <div class="text-xs bg-gray-100 p-2 rounded">
+                        <span class="font-bold text-blue-500">Tips:</span> 回程起飛前 3 小時抵達，時間才充裕喔！
+                    </div>
+                </div>
+            </div>
+
+            <!-- GUIDE: Skyliner -->
+            <div id="guide-skyliner" class="card overflow-hidden group mt-6 scroll-mt-24">
+                <div class="h-32 bg-blue-600 relative flex items-center justify-center">
+                     <i class="fa-solid fa-train-subway text-6xl text-blue-400/50"></i>
+                     <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent flex items-end p-4">
+                         <h3 class="text-white font-bold text-xl drop-shadow-md">🚅 Keisei Skyliner</h3>
+                     </div>
+                </div>
+                <div class="p-5 bg-white">
+                    <p class="text-sm leading-relaxed text-gray-600 mb-3">
+                        往返成田與上野最速的交通工具，時速高達 160km/h！
+                    </p>
+                    <div class="border-l-4 border-alert-red pl-3 text-sm text-gray-600">
+                        <strong>重要任務：</strong> 去程抵達京成上野站時，務必先去櫃檯或售票機把「回程車票」劃位換好，以免回程當天手忙腳亂。
+                    </div>
+                </div>
+            </div>
+
+            <!-- GUIDE: Imperial Palace -->
+            <div id="guide-palace" class="card overflow-hidden group mt-6 scroll-mt-24">
+                <div class="h-40 bg-gray-200 relative">
+                     <div class="absolute inset-0 bg-gradient-to-t from-cute-text/70 to-transparent flex items-end p-4">
+                         <h3 class="text-white font-bold text-xl drop-shadow-md">🌸 皇居 (Imperial Palace)</h3>
+                     </div>
+                </div>
+                <div class="p-5 bg-white">
+                    <p class="text-sm leading-relaxed text-gray-600 text-justify">
+                        皇居是天皇的家喔！以前是江戶城。我們走的「桔梗門」路線很特別，可以進到一般人進不去的地方。
+                    </p>
+                    <div class="mt-4 bg-cute-bg border border-cute-pink p-3 rounded-xl text-xs text-cute-text relative">
+                        <i class="fa-solid fa-lightbulb text-cute-yellow text-xl absolute -top-3 -right-3 rotate-12 drop-shadow"></i>
+                        <span class="font-bold block mb-1 text-cute-pink">💡 超可愛冷知識</span>
+                        那個「菊紋皮夾」是皇居員工福利社做的，有皇室的菊花紋章，聽說有「皇家加持」的財運，是超級夢幻的紀念品！一定要買到！
+                    </div>
+                </div>
+            </div>
+
+            <!-- GUIDE: Shinjuku Gyoen -->
+            <div id="guide-shinjuku" class="card overflow-hidden group mt-6 scroll-mt-24">
+                <div class="h-40 bg-green-100 relative flex items-center justify-center">
+                    <i class="fa-solid fa-tree text-6xl text-green-200"></i>
+                     <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent flex items-end p-4">
+                         <h3 class="text-white font-bold text-xl drop-shadow-md">🌳 新宿御苑</h3>
+                     </div>
+                </div>
+                <div class="p-5 bg-white">
+                    <p class="text-sm leading-relaxed text-gray-600 text-justify">
+                        原本是皇室的庭園，橫跨新宿與澀谷的巨大綠洲。裡面有日式庭園、英式風景庭園和法式整型庭園。
+                    </p>
+                    <div class="mt-2 text-xs text-gray-500">
+                        <i class="fa-solid fa-wheelchair mr-1"></i> <strong>無障礙情報：</strong> 全園步道平坦，非常好推輪椅。從新宿門進入最方便。
+                    </div>
+                </div>
+            </div>
+
+            <!-- GUIDE: Tokyo Tower -->
+            <div id="guide-tower" class="card overflow-hidden group mt-6 scroll-mt-24">
+                <div class="h-40 bg-red-100 relative flex items-center justify-center">
+                    <i class="fa-solid fa-tower-broadcast text-6xl text-red-200"></i>
+                     <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent flex items-end p-4">
+                         <h3 class="text-white font-bold text-xl drop-shadow-md">🗼 東京鐵塔</h3>
+                     </div>
+                </div>
+                <div class="p-5 bg-white">
+                    <p class="text-sm leading-relaxed text-gray-600 text-justify">
+                        東京的永恆象徵！紅白相間的塔身在夜晚亮燈時特別浪漫。雖然現在有晴空塔，但老東京人心中最愛的還是這座。
+                    </p>
+                    <div class="mt-3 bg-indigo-50 p-3 rounded-lg text-xs text-indigo-700">
+                        <strong>神谷町路線提醒：</strong> 出站後往鐵塔方向有一段「永井坂」，是個長上坡，請預留體力或慢慢推行。
+                    </div>
+                </div>
+            </div>
+
+            <!-- GUIDE: Ueno -->
+            <div id="guide-ueno" class="card overflow-hidden mt-6 bg-white scroll-mt-24">
+                <div class="p-4 border-b border-gray-100 flex items-center">
+                    <i class="fa-solid fa-paw text-cute-mint text-xl mr-2"></i>
+                    <h3 class="font-bold text-lg text-cute-text">上野恩賜公園 & 動物園</h3>
+                </div>
+                <div class="p-4">
+                    <p class="text-sm text-gray-600 mb-3">
+                        這裡有超多博物館，還有熊貓！是日本第一座公園喔。動物園雖然有些坡度，但大致上都設有無障礙通道。
+                    </p>
+                    <iframe class="w-full h-48 rounded-xl bg-gray-100 border-4 border-cute-mint" frameborder="0" scrolling="no" marginheight="0" marginwidth="0" src="https://www.openstreetmap.org/export/embed.html?bbox=139.7686%2C35.7100%2C139.7800%2C35.7180&amp;layer=mapnik&amp;marker=35.7140%2C139.7740"></iframe>
+                    <small class="block mt-2 text-center text-xs"><a href="https://www.openstreetmap.org/#map=16/35.7140/139.7740" target="_blank" class="text-cute-pink hover:underline">🌸 查看大地圖</a></small>
+                </div>
+            </div>
+
+            <!-- GUIDE: Asakusa -->
+            <div id="guide-asakusa" class="card overflow-hidden mt-6 bg-white scroll-mt-24">
+                <div class="h-40 bg-red-800 relative flex items-center justify-center">
+                    <div class="text-white text-4xl font-serif">雷門</div>
+                     <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent flex items-end p-4">
+                         <h3 class="text-white font-bold text-xl drop-shadow-md">🏮 淺草寺 & 隅田公園</h3>
+                     </div>
+                </div>
+                <div class="p-4">
+                    <p class="text-sm text-gray-600 mb-3">
+                        <strong>淺草寺：</strong> 東京最古老的寺廟。一定要在雷門的大燈籠下拍照！仲見世通有超多好吃的人形燒。
+                    </p>
+                    <p class="text-sm text-gray-600 mb-3">
+                        <strong>隅田公園：</strong> 就在淺草寺旁，沿著隅田川散步，可以清楚看到對岸的晴空塔，是絕佳的拍照點。
+                    </p>
+                    <div class="bg-gray-100 p-2 rounded text-xs text-gray-600">
+                        <i class="fa-solid fa-elevator mr-1"></i> <strong>電梯情報：</strong> 淺草站 1 號出口（雷門旁）有電梯直達地面。
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- SECTION: WALLET -->
+        <section id="wallet" class="tab-content hidden">
+            <h2 class="text-2xl font-bold mb-4 text-cute-text text-center"><span class="bg-cute-mint px-4 py-1 rounded-full shadow-sm text-white">旅費記帳</span></h2>
+            
+            <!-- Calculator & Input -->
+            <div class="card p-5 sticky top-24 z-10 border-4 border-cute-mint bg-white shadow-cute">
+                <div class="flex justify-between items-end mb-3">
+                    <label class="text-xs font-bold text-gray-400 bg-gray-100 px-2 py-1 rounded">
+                        匯率 <input type="number" id="exchangeRate" value="0.22" step="0.01" class="w-12 text-center bg-transparent focus:outline-none border-b border-gray-300" onchange="updateTotalDisplay()">
+                    </label>
+                    <div class="text-right">
+                        <div class="text-xs text-gray-400">總支出</div>
+                        <div class="text-2xl font-bold text-cute-pink">NT$ <span id="totalTWD">0</span></div>
+                    </div>
+                </div>
+                
+                <div class="space-y-3">
+                    <input type="text" id="itemName" placeholder="買了什麼？(如: 皇居皮夾)" class="w-full bg-cute-bg p-3 rounded-xl border border-transparent focus:border-cute-pink focus:bg-white transition text-sm">
+                    
+                    <div class="flex space-x-2">
+                        <div class="relative flex-1">
+                            <span class="absolute left-3 top-3 text-cute-pink font-bold">¥</span>
+                            <input type="text" id="itemPrice" placeholder="金額 (可算數: 2000*5)" class="w-full bg-cute-bg p-3 pl-8 rounded-xl border border-transparent focus:border-cute-pink focus:bg-white transition font-mono text-sm text-cute-text">
+                        </div>
+                        <button onclick="calculateInput()" class="bg-gray-100 text-gray-500 px-4 rounded-xl hover:bg-gray-200"><i class="fa-solid fa-calculator"></i></button>
+                    </div>
+
+                    <div class="flex space-x-2 pt-1">
+                        <label for="imgInput" class="flex-1 bg-white border-2 border-dashed border-cute-peach text-cute-peach rounded-xl p-2 text-center cursor-pointer hover:bg-cute-bg transition flex justify-center items-center">
+                            <i class="fa-solid fa-camera mr-2"></i> <span id="photoLabel" class="text-xs font-bold">拍照</span>
+                            <input type="file" id="imgInput" accept="image/*" class="hidden" onchange="handleImageSelect(this)">
+                        </label>
+                        <button onclick="addItem()" class="bg-cute-pink text-white px-6 rounded-xl shadow-cute hover:bg-red-400 transition font-bold transform active:scale-95">記一筆</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- List -->
+            <div id="expenseList" class="space-y-3 pb-20 mt-4">
+                <!-- Items will be injected here -->
+            </div>
+            
+            <button onclick="clearExpenses()" class="w-full text-center text-xs text-gray-400 mt-8 mb-4 hover:text-red-400 transition">🗑️ 清空所有記帳 (慎選)</button>
+        </section>
+
+        <!-- SECTION: LISTS -->
+        <section id="lists" class="tab-content hidden">
+            <h2 class="text-2xl font-bold mb-4 text-cute-text text-center"><span class="bg-cute-peach px-4 py-1 rounded-full shadow-sm text-white">備忘清單</span></h2>
+            
+            <div class="card p-5 bg-white border-2 border-cute-purple">
+                <h3 class="font-bold text-cute-text mb-3 flex items-center"><i class="fa-solid fa-suitcase text-cute-purple text-xl mr-2"></i>行前準備 CheckList</h3>
+                <div id="checklistContainer" class="space-y-2">
+                    <!-- Checkboxes injected via JS -->
+                </div>
+            </div>
+
+            <div class="card p-5 mt-6 bg-white border-2 border-cute-yellow">
+                <h3 class="font-bold text-cute-text mb-3 flex items-center"><i class="fa-solid fa-pen-nib text-yellow-400 text-xl mr-2"></i>隨手筆記</h3>
+                <textarea id="memoPad" class="w-full h-40 p-4 bg-yellow-50 border border-yellow-100 rounded-xl resize-none text-sm leading-relaxed focus:outline-none focus:ring-2 focus:ring-yellow-200" placeholder="寫下你的心情或是想買的東西..." onblur="saveMemo()"></textarea>
+                <div id="memoLinks" class="mt-3 flex flex-wrap gap-2"></div>
+            </div>
+        </section>
+
+        <!-- SECTION: INFO -->
+        <section id="info" class="tab-content hidden">
+            <h2 class="text-2xl font-bold mb-4 text-cute-text text-center"><span class="bg-gray-200 px-4 py-1 rounded-full text-gray-600 shadow-sm">實用資訊</span></h2>
+            
+            <div class="grid grid-cols-2 gap-4 mb-4">
+                <a href="https://www.jma.go.jp/bosai/forecast/" target="_blank" class="card p-4 flex flex-col items-center justify-center hover:bg-blue-50 transition border-b-4 border-blue-200">
+                    <i class="fa-solid fa-cloud-sun text-4xl text-blue-300 mb-2"></i>
+                    <span class="font-bold text-sm text-cute-text">天氣預報</span>
+                </a>
+                <a href="https://vjw-lp.digital.go.jp/zh-hant/" target="_blank" class="card p-4 flex flex-col items-center justify-center hover:bg-green-50 transition border-b-4 border-green-200">
+                    <i class="fa-solid fa-passport text-4xl text-green-300 mb-2"></i>
+                    <span class="font-bold text-sm text-cute-text">VJW 入境</span>
+                </a>
+            </div>
+
+            <div class="card p-5 border-2 border-red-100 bg-white">
+                <h3 class="font-bold text-alert-red mb-3 flex items-center"><i class="fa-solid fa-phone-volume mr-2 animate-tada"></i>緊急聯絡</h3>
+                <ul class="space-y-3 text-sm">
+                    <li class="flex justify-between border-b border-red-50 pb-2"><span>警察局</span> <span class="font-mono font-bold text-xl text-cute-text">110</span></li>
+                    <li class="flex justify-between border-b border-red-50 pb-2"><span>火警/救護車</span> <span class="font-mono font-bold text-xl text-cute-text">119</span></li>
+                    <li class="pt-1">
+                        <span class="block text-gray-400 text-xs mb-1">台北駐日經濟文化代表處</span>
+                        <span class="font-mono font-bold select-all text-cute-text">03-3280-7811</span>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="card p-5 bg-cute-text text-white mt-4 relative overflow-hidden">
+                <i class="fa-solid fa-bell absolute -right-2 -bottom-2 text-6xl text-white/10 rotate-12"></i>
+                <h3 class="font-bold mb-3 text-sm">貼心提醒</h3>
+                <ul class="text-xs space-y-2 list-disc list-inside text-gray-300 relative z-10">
+                    <li>日本電壓 100V，插座跟台灣一樣喔。</li>
+                    <li>電車內要安靜，手機請轉靜音。</li>
+                    <li>便利商店可以免稅，記得帶護照！</li>
+                </ul>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="fixed bottom-0 w-full bg-white/95 backdrop-blur-sm border-t border-gray-100 flex justify-around py-2 pb-6 shadow-[0_-5px_20px_rgba(0,0,0,0.05)] z-50 rounded-t-[30px]">
+        <button onclick="switchTab('plan')" class="nav-item active flex flex-col items-center text-gray-300 w-1/5 transition duration-300" id="nav-plan">
+            <div class="bg-transparent p-1 rounded-full mb-1 transition-all duration-300">
+                <i class="fa-solid fa-calendar-days text-xl"></i>
+            </div>
+            <span class="text-[10px] font-bold">行程</span>
+        </button>
+        <button onclick="switchTab('guide')" class="nav-item flex flex-col items-center text-gray-300 w-1/5 transition duration-300" id="nav-guide">
+            <div class="bg-transparent p-1 rounded-full mb-1 transition-all duration-300">
+                <i class="fa-solid fa-book-open text-xl"></i>
+            </div>
+            <span class="text-[10px] font-bold">導覽</span>
+        </button>
+        <button onclick="switchTab('wallet')" class="nav-item flex flex-col items-center text-gray-300 w-1/5 transition duration-300" id="nav-wallet">
+            <div class="bg-transparent p-1 rounded-full mb-1 transition-all duration-300">
+                <i class="fa-solid fa-wallet text-xl"></i>
+            </div>
+            <span class="text-[10px] font-bold">記帳</span>
+        </button>
+        <button onclick="switchTab('lists')" class="nav-item flex flex-col items-center text-gray-300 w-1/5 transition duration-300" id="nav-lists">
+            <div class="bg-transparent p-1 rounded-full mb-1 transition-all duration-300">
+                <i class="fa-solid fa-list-check text-xl"></i>
+            </div>
+            <span class="text-[10px] font-bold">清單</span>
+        </button>
+        <button onclick="switchTab('info')" class="nav-item flex flex-col items-center text-gray-300 w-1/5 transition duration-300" id="nav-info">
+            <div class="bg-transparent p-1 rounded-full mb-1 transition-all duration-300">
+                <i class="fa-solid fa-circle-info text-xl"></i>
+            </div>
+            <span class="text-[10px] font-bold">資訊</span>
+        </button>
+    </nav>
+
+    <!-- Scripts -->
+    <script>
+        // --- Navigation Logic ---
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            
+            document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+            document.getElementById('nav-' + tabId).classList.add('active');
+            
+            window.scrollTo(0, 0);
+        }
+
+        function goToGuide(elementId) {
+            switchTab('guide');
+            // Give a small delay for the tab to switch and render
+            setTimeout(() => {
+                const element = document.getElementById(elementId);
+                if (element) {
+                    // Scroll to the element with smooth behavior
+                    element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    // Highlight effect
+                    element.classList.add('ring-4', 'ring-cute-pink', 'ring-opacity-50');
+                    setTimeout(() => {
+                        element.classList.remove('ring-4', 'ring-cute-pink', 'ring-opacity-50');
+                    }, 2000);
+                }
+            }, 100);
+        }
+
+        // --- Plan / Day Switcher Logic ---
+        function switchDay(dayId) {
+            document.querySelectorAll('.day-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(dayId).classList.remove('hidden');
+            
+            document.querySelectorAll('.day-btn').forEach(btn => {
+                btn.classList.remove('active', 'bg-cute-pink', 'text-white');
+                btn.classList.add('bg-white', 'text-gray-400');
+            });
+            const activeBtn = document.querySelector(`.day-btn[data-target="${dayId}"]`);
+            activeBtn.classList.remove('bg-white', 'text-gray-400');
+            activeBtn.classList.add('active', 'bg-cute-pink', 'text-white');
+        }
+
+        // --- Lists Logic ---
+        const initialChecklist = [
+            "護照 (有效期6個月以上)", "Visit Japan Web 填寫", "eSIM / SIM卡", "行動電源", 
+            "海外旅遊險", "充電線 x2", "充電插頭 x2", "日幣現金", "信用卡 (海外回饋)", 
+            "SUICA / ICOCA 卡", "Skyliner & Subway Ticket"
+        ];
+
+        function renderChecklist() {
+            const container = document.getElementById('checklistContainer');
+            const stored = JSON.parse(localStorage.getItem('tokyoChecklist')) || {};
+            
+            container.innerHTML = initialChecklist.map((item) => `
+                <label class="flex items-center space-x-3 p-3 bg-cute-bg rounded-xl cursor-pointer hover:bg-cute-pink/10 transition border border-transparent hover:border-cute-pink">
+                    <div class="relative flex items-center">
+                        <input type="checkbox" class="peer h-5 w-5 cursor-pointer appearance-none rounded-md border-2 border-cute-pink checked:bg-cute-pink checked:border-cute-pink transition-all" 
+                            onchange="toggleCheck('${item}')" ${stored[item] ? 'checked' : ''}>
+                        <i class="fa-solid fa-check text-white absolute left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2 text-xs opacity-0 peer-checked:opacity-100 pointer-events-none"></i>
+                    </div>
+                    <span class="${stored[item] ? 'line-through text-gray-400' : 'text-gray-700 font-medium'}">${item}</span>
+                </label>
+            `).join('');
+        }
+
+        function toggleCheck(item) {
+            const stored = JSON.parse(localStorage.getItem('tokyoChecklist')) || {};
+            stored[item] = !stored[item];
+            localStorage.setItem('tokyoChecklist', JSON.stringify(stored));
+            renderChecklist();
+        }
+
+        // Memo Logic
+        function loadMemo() {
+            const memo = localStorage.getItem('tokyoMemo') || '';
+            document.getElementById('memoPad').value = memo;
+            parseLinks(memo);
+        }
+
+        function saveMemo() {
+            const val = document.getElementById('memoPad').value;
+            localStorage.setItem('tokyoMemo', val);
+            parseLinks(val);
+        }
+
+        function parseLinks(text) {
+            const urlRegex = /(https?:\/\/[^\s]+)/g;
+            const matches = text.match(urlRegex);
+            const container = document.getElementById('memoLinks');
+            
+            if (matches) {
+                container.innerHTML = matches.map(url => 
+                    `<a href="${url}" target="_blank" class="text-xs bg-blue-100 text-blue-600 px-3 py-1 rounded-full truncate max-w-[150px] inline-block hover:bg-blue-200 transition"><i class="fa-solid fa-link mr-1"></i>連結</a>`
+                ).join('');
+            } else {
+                container.innerHTML = '';
+            }
+        }
+
+        // --- Wallet Logic ---
+        let expenses = JSON.parse(localStorage.getItem('tokyoExpenses')) || [];
+        let tempImgBase64 = null;
+
+        function calculateInput() {
+            const input = document.getElementById('itemPrice');
+            try {
+                if (/^[\d+\-*/.()\s]+$/.test(input.value)) {
+                    input.value = eval(input.value); 
+                }
+            } catch (e) {
+                alert("算式怪怪的喔！");
+            }
+        }
+
+        function handleImageSelect(input) {
+            if (input.files && input.files[0]) {
+                const file = input.files[0];
+                const reader = new FileReader();
+                
+                reader.onload = function(e) {
+                    const img = new Image();
+                    img.onload = function() {
+                        const canvas = document.createElement('canvas');
+                        const ctx = canvas.getContext('2d');
+                        
+                        const MAX_WIDTH = 600;
+                        const MAX_HEIGHT = 600;
+                        let width = img.width;
+                        let height = img.height;
+                        
+                        if (width > height) {
+                            if (width > MAX_WIDTH) {
+                                height *= MAX_WIDTH / width;
+                                width = MAX_WIDTH;
+                            }
+                        } else {
+                            if (height > MAX_HEIGHT) {
+                                width *= MAX_HEIGHT / height;
+                                height = MAX_HEIGHT;
+                            }
+                        }
+                        
+                        canvas.width = width;
+                        canvas.height = height;
+                        ctx.drawImage(img, 0, 0, width, height);
+                        
+                        tempImgBase64 = canvas.toDataURL('image/jpeg', 0.6);
+                        const label = document.getElementById('photoLabel');
+                        label.innerText = "OK!";
+                        label.classList.add('text-green-500');
+                    }
+                    img.src = e.target.result;
+                }
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function addItem() {
+            const name = document.getElementById('itemName').value;
+            const priceVal = document.getElementById('itemPrice').value;
+            
+            if (!name || !priceVal) {
+                alert("請填寫品項和金額喔！");
+                return;
+            }
+
+            let price = 0;
+            try {
+                price = eval(priceVal);
+            } catch {
+                alert("金額怪怪的！");
+                return;
+            }
+
+            const item = {
+                id: Date.now(),
+                name: name,
+                price: parseFloat(price),
+                date: new Date().toLocaleDateString(),
+                img: tempImgBase64
+            };
+
+            expenses.unshift(item);
+            localStorage.setItem('tokyoExpenses', JSON.stringify(expenses));
+            
+            document.getElementById('itemName').value = '';
+            document.getElementById('itemPrice').value = '';
+            document.getElementById('imgInput').value = '';
+            tempImgBase64 = null;
+            const label = document.getElementById('photoLabel');
+            label.innerText = "拍照";
+            label.classList.remove('text-green-500');
+            
+            renderExpenses();
+        }
+
+        function renderExpenses() {
+            const list = document.getElementById('expenseList');
+            const rate = parseFloat(document.getElementById('exchangeRate').value) || 0.22;
+            let totalJPY = 0;
+
+            list.innerHTML = expenses.map(item => {
+                totalJPY += item.price;
+                const twd = Math.round(item.price * rate);
+                return `
+                    <div class="card p-3 flex items-center animate-fadeIn bg-white border border-gray-100 hover:border-cute-pink transition">
+                        ${item.img ? `<div class="w-12 h-12 bg-gray-200 rounded-lg bg-cover bg-center flex-shrink-0 mr-3 border border-gray-100 shadow-sm cursor-pointer" style="background-image: url('${item.img}')" onclick="viewImage('${item.img}')"></div>` : '<div class="w-12 h-12 bg-cute-bg rounded-lg flex items-center justify-center text-cute-pink mr-3 flex-shrink-0"><i class="fa-solid fa-receipt"></i></div>'}
+                        <div class="flex-1 min-w-0">
+                            <div class="font-bold text-cute-text truncate">${item.name}</div>
+                            <div class="text-[10px] text-gray-400">${item.date}</div>
+                        </div>
+                        <div class="text-right">
+                            <div class="font-bold font-mono text-lg text-cute-pink">¥${item.price.toLocaleString()}</div>
+                            <div class="text-[10px] text-gray-400">NT$${twd.toLocaleString()}</div>
+                        </div>
+                        <button onclick="deleteItem(${item.id})" class="ml-3 text-gray-300 hover:text-red-400 px-2 transition"><i class="fa-solid fa-trash-can"></i></button>
+                    </div>
+                `;
+            }).join('');
+
+            document.getElementById('totalTWD').innerText = Math.round(totalJPY * rate).toLocaleString();
+        }
+
+        function deleteItem(id) {
+            if(confirm('要刪除這筆記帳嗎？')) {
+                expenses = expenses.filter(i => i.id !== id);
+                localStorage.setItem('tokyoExpenses', JSON.stringify(expenses));
+                renderExpenses();
+            }
+        }
+
+        function updateTotalDisplay() {
+            renderExpenses();
+        }
+
+        function viewImage(src) {
+            const w = window.open("");
+            w.document.write(`<img src="${src}" style="max-width:100%">`);
+        }
+
+        function clearExpenses() {
+            if(confirm("確定要清空嗎？資料會不見喔！")) {
+                localStorage.removeItem('tokyoExpenses');
+                expenses = [];
+                renderExpenses();
+            }
+        }
+
+        window.onload = function() {
+            renderChecklist();
+            loadMemo();
+            renderExpenses();
+        }
+
+    </script>
+</body>
+</html>
